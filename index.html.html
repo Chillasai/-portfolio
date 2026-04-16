@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sai Chilla — QA Automation Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #1a1a24;
+  --accent: #00e5ff;
+  --accent2: #7c3aed;
+  --accent3: #10b981;
+  --text: #f0f0f8;
+  --muted: #8888aa;
+  --border: rgba(255,255,255,0.07);
+  --glow: 0 0 30px rgba(0,229,255,0.15);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+/* NOISE TEXTURE */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 3rem;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 7rem 3rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+  bottom: 50px; left: -50px;
+  pointer-events: none;
+}
+.hero-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.hero-tag::before { content: ''; display: inline-block; width: 30px; height: 1px; background: var(--accent); }
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.8rem;
+}
+.hero h1 span { color: var(--accent); }
+.hero-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  max-width: 550px;
+  letter-spacing: 0.02em;
+}
+.hero-desc {
+  max-width: 560px;
+  font-size: 1rem;
+  color: rgba(240,240,248,0.7);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+  padding: 0.8rem 1.8rem;
+  background: var(--accent);
+  color: #000;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none; cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-primary:hover { background: #33eeff; transform: translateY(-2px); }
+.btn-secondary {
+  padding: 0.8rem 1.8rem;
+  background: transparent;
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, transform 0.1s;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.hero-stats {
+  display: flex; gap: 2.5rem; margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.stat-item { display: flex; flex-direction: column; }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--accent);
+  line-height: 1;
+}
+.stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+
+/* SECTIONS */
+section {
+  padding: 6rem 3rem;
+  position: relative;
+  z-index: 1;
+}
+.section-header {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 3rem;
+}
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+.section-line { flex: 1; height: 1px; background: var(--border); max-width: 200px; }
+
+/* SKILLS */
+.skills-section { background: var(--bg2); }
+.skills-wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.skill-group {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.skill-group::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+.skill-group:hover::before { transform: scaleX(1); }
+.skill-group-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 1rem;
+}
+.skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-chip {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  background: rgba(0,229,255,0.06);
+  border: 1px solid rgba(0,229,255,0.15);
+  color: rgba(240,240,248,0.8);
+  letter-spacing: 0.03em;
+  transition: background 0.2s, color 0.2s;
+}
+.skill-chip:hover { background: rgba(0,229,255,0.14); color: var(--accent); }
+
+/* EXPERIENCE */
+.exp-timeline { position: relative; padding-left: 2rem; }
+.exp-timeline::before {
+  content: ''; position: absolute;
+  left: 0; top: 8px; bottom: 0;
+  width: 1px; background: var(--border);
+}
+.exp-item { position: relative; margin-bottom: 3rem; }
+.exp-dot {
+  position: absolute; left: -2.4rem; top: 8px;
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 3px rgba(0,229,255,0.2);
+}
+.exp-meta {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;
+}
+.exp-role {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 1.15rem;
+}
+.exp-company { color: var(--accent); font-size: 0.9rem; margin-top: 2px; }
+.exp-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.exp-bullets { list-style: none; margin-top: 1rem; }
+.exp-bullets li {
+  font-size: 0.92rem;
+  color: rgba(240,240,248,0.72);
+  padding: 4px 0 4px 1.2rem;
+  position: relative;
+  line-height: 1.6;
+}
+.exp-bullets li::before {
+  content: '▹';
+  position: absolute; left: 0;
+  color: var(--accent); font-size: 0.8rem;
+}
+
+/* PROJECTS */
+.projects-section { background: var(--bg2); }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+.proj-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 1.8rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.proj-card:hover { border-color: rgba(0,229,255,0.3); transform: translateY(-4px); }
+.proj-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.proj-card:hover::after { opacity: 1; }
+.proj-icon {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+.proj-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+}
+.proj-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+.proj-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.proj-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  background: rgba(124,58,237,0.1);
+  border: 1px solid rgba(124,58,237,0.25);
+  color: #a78bfa;
+  letter-spacing: 0.04em;
+}
+.proj-metric {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--accent3);
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* CONTACT */
+.contact-section { text-align: center; }
+.contact-big {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 4rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+.contact-big span { color: var(--accent); }
+.contact-sub { color: var(--muted); font-size: 1rem; margin-bottom: 3rem; }
+.contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+.contact-link {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.9rem 1.5rem;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.contact-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.04); }
+.contact-link svg { width: 16px; height: 16px; fill: currentColor; }
+.avail-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent3);
+  border: 1px solid rgba(16,185,129,0.3);
+  background: rgba(16,185,129,0.06);
+  padding: 6px 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.avail-badge::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent3);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; }
+  50% { opacity:0.3; }
+}
+
+/* FOOTER */
+footer {
+  padding: 2rem 3rem;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+footer p {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* ANIMATIONS */
+.fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+
+@media (max-width: 640px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+  footer { padding: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">SC_</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-tag">QA Automation Engineer</div>
+  <h1>SAI<br/><span>CHILLA</span></h1>
+  <p class="hero-sub">Selenium · Playwright · Java · REST Assured · CI/CD</p>
+  <p class="hero-desc">
+    Building bulletproof automation frameworks that catch defects before they reach production.
+    3+ years delivering quality across E-Commerce, Healthcare IT, and Banking domains.
+  </p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#contact">Hire Me</a>
+    <a class="btn-secondary" href="#projects">View Projects</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-num">3+</span><span class="stat-label">Years exp.</span></div>
+    <div class="stat-item"><span class="stat-num">200+</span><span class="stat-label">Test cases</span></div>
+    <div class="stat-item"><span class="stat-num">50+</span><span class="stat-label">APIs tested</span></div>
+    <div class="stat-item"><span class="stat-num">40%</span><span class="stat-label">Faster regression</span></div>
+    <div class="stat-item"><span class="stat-num">90%</span><span class="stat-label">Coverage</span></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-header fade-up">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-wrap fade-up">
+    <div class="skill-group">
+      <div class="skill-group-title">Automation Tools</div>
+      <div class="skill-chips">
+        <span class="skill-chip">Selenium WebDriver</span>
+        <span class="skill-chip">Playwright</span>
+        <span class="skill-chip">Appium</span>
+        <span class="skill-chip">UFT/QTP</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-chips">
+        <span class="skill-chip">Java (Advanced)</span>
+        <span class="skill-chip">TypeScript</span>
+        <span class="skill-chip">JavaScript</span>
+        <span class="skill-chip">VBScript</span>
+        <span class="skill-chip">Python</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Test Frameworks</div>
+      <div class="skill-chips">
+        <span class="skill-chip">TestNG</span>
+        <span class="skill-chip">JUnit</span>
+        <span class="skill-chip">Cucumber BDD</span>
+        <span class="skill-chip">PyTest</span>
+        <span class="skill-chip">POM</span>
+        <span class="skill-chip">Hybrid</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">API Testing</div>
+      <div class="skill-chips">
+        <span class="skill-chip">REST Assured</span>
+        <span class="skill-chip">Postman</span>
+        <span class="skill-chip">CRUD</span>
+        <span class="skill-chip">Contract Testing</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">CI/CD & DevOps</div>
+      <div class="skill-chips">
+        <span class="skill-chip">Jenkins</span>
+        <span class="skill-chip">GitHub Actions</span>
+        <span class="skill-chip">Maven</span>
+        <span class="skill-chip">Gradle</span>
+        <span class="skill-chip">Git</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Reporting & Management</div>
+      <div class="skill-chips">
+        <span class="skill-chip">Allure Reports</span>
+        <span class="skill-chip">ExtentReports</span>
+        <span class="skill-chip">JIRA</span>
+        <span class="skill-chip">TestRail</span>
+        <span class="skill-chip">Zephyr</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Database</div>
+      <div class="skill-chips">
+        <span class="skill-chip">MySQL</span>
+        <span class="skill-chip">Oracle SQL</span>
+        <span class="skill-chip">Data Validation</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">AI-Assisted Development</div>
+      <div class="skill-chips">
+        <span class="skill-chip">ChatGPT Prompt Eng.</span>
+        <span class="skill-chip">GitHub Copilot</span>
+        <span class="skill-chip">Claude</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-up">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="exp-timeline fade-up">
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-meta">
+        <div>
+          <div class="exp-role">QA Automation Engineer</div>
+          <div class="exp-company">Aarush Infotech · Hyderabad, India</div>
+        </div>
+        <div class="exp-date">Jan 2023 – Present</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Designed and built Selenium WebDriver (Java) and Playwright (TypeScript) frameworks from scratch using POM, Data-Driven, and Hybrid architectures — reducing regression execution time by 40%.</li>
+        <li>Developed and maintained 200+ automated test cases using TestNG and Cucumber BDD across E-Commerce, Healthcare IT, and Banking applications.</li>
+        <li>Automated REST API testing using REST Assured — validated 50+ RESTful endpoints including CRUD, authentication, and error-boundary conditions.</li>
+        <li>Integrated test suites into Jenkins and GitHub Actions CI/CD pipelines — defect feedback time reduced from 2 days to under 3 hours.</li>
+        <li>Achieved 90% regression coverage across Chrome, Firefox, and WebKit using Selenium Grid and Playwright parallel engine.</li>
+        <li>Built Appium cross-platform mobile test suites for Android/iOS — fund transfers, OTP, biometric login, session timeout (85% automation coverage).</li>
+        <li>Validated backend data integrity using complex Oracle SQL & MySQL queries for Banking and Fintech QA.</li>
+        <li>Mentored junior engineers on framework design patterns, Java best practices, and CI/CD integration.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div class="section-header fade-up">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Key Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid fade-up">
+    <div class="proj-card">
+      <div class="proj-icon">// Project 01</div>
+      <div class="proj-name">E-Commerce Automation Framework</div>
+      <div class="proj-desc">Production-grade Hybrid Framework (POM + Data-Driven + BDD Cucumber) built from scratch covering 200+ test scenarios for a large-scale e-commerce platform.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Selenium</span>
+        <span class="proj-tag">Java</span>
+        <span class="proj-tag">TestNG</span>
+        <span class="proj-tag">Cucumber BDD</span>
+        <span class="proj-tag">Jenkins</span>
+        <span class="proj-tag">Apache POI</span>
+      </div>
+      <div class="proj-metric">↓ 6 hrs → 45 min execution &nbsp;·&nbsp; 90% coverage</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon">// Project 02</div>
+      <div class="proj-name">API & Database Validation Suite</div>
+      <div class="proj-desc">Standalone API automation suite validating 50+ RESTful endpoints in CI/CD pipeline with SQL post-transaction data integrity checks for Banking/Fintech.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">REST Assured</span>
+        <span class="proj-tag">Postman</span>
+        <span class="proj-tag">MySQL</span>
+        <span class="proj-tag">Oracle SQL</span>
+        <span class="proj-tag">Jenkins</span>
+      </div>
+      <div class="proj-metric">+30% more defects caught pre-UAT</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon">// Project 03</div>
+      <div class="proj-name">Mobile Banking Automation Suite</div>
+      <div class="proj-desc">Cross-platform Appium test suite for Android and iOS covering fund transfers, OTP validation, biometric login, and session timeout scenarios.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Appium</span>
+        <span class="proj-tag">Android</span>
+        <span class="proj-tag">iOS</span>
+        <span class="proj-tag">TestNG</span>
+        <span class="proj-tag">REST Assured</span>
+        <span class="proj-tag">SQL</span>
+      </div>
+      <div class="proj-metric">↓ 50% faster regression via Appium Grid</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon">// Project 04</div>
+      <div class="proj-name">Playwright + TypeScript Framework</div>
+      <div class="proj-desc">Unified UI & API Playwright framework with POM architecture — parallel cross-browser execution integrated into GitHub Actions CI/CD with Allure reporting.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Playwright</span>
+        <span class="proj-tag">TypeScript</span>
+        <span class="proj-tag">GitHub Actions</span>
+        <span class="proj-tag">Allure</span>
+        <span class="proj-tag">POM</span>
+      </div>
+      <div class="proj-metric">Chromium · Firefox · WebKit parallel</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="avail-badge fade-up" style="margin-bottom:2rem;">Available immediately</div>
+  <h2 class="contact-big fade-up">Let's work<br/><span>together</span></h2>
+  <p class="contact-sub fade-up">Open to full-time QA Automation roles in Bangalore, Pune, Indore, or Remote</p>
+  <div class="contact-links fade-up">
+    <a class="contact-link" href="tel:+919949331022">
+      <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      +91 9949331022
+    </a>
+    <a class="contact-link" href="mailto:saichilla9000@gmail.com">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      saichilla9000@gmail.com
+    </a>
+    <a class="contact-link" href="https://linkedin.com/in/sai-chilla-67b9971a3/" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+      LinkedIn
+    </a>
+    <a class="contact-link" href="https://github.com/Chillasai" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+      GitHub
+    </a>
+  </div>
+  <p class="fade-up" style="font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--muted);letter-spacing:0.05em;">
+    Hyderabad, India &nbsp;·&nbsp; Open to relocation: Bangalore · Pune · Indore
+  </p>
+</section>
+
+<footer>
+  <p>© 2025 Sai Chilla — QA Automation Engineer</p>
+  <p>Built with HTML · CSS · JS</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 100);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
